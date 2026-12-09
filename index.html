@@ -630,5 +630,7 @@ footer{padding:20px max(4vw,16px) 28px;font-size:13px;color:var(--muted);text-al
   tick(); setInterval(tick, 1000);
 }
 </script>
+<script>/* compteur de visites, seulement sur le site public */
+if(location.hostname==='j-presidentielle.github.io'){const g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.dataset.goatcounter='https://j-presidentielle.goatcounter.com/count';document.head.appendChild(g)}</script>
 </body>
 </html>
