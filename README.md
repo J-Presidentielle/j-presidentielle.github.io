@@ -2,17 +2,16 @@
 
 Page web d'une seule page : compte à rebours jusqu'au premier tour de l'élection présidentielle française (18 avril 2027), les trois candidats en tête des sondages avec leur programme, et une deuxième vue avec les autres candidats.
 
-Destinée au domaine **compte-a-rebours-presidentielle.fr**.
+En ligne : **https://j-presidentielle.github.io/**
 
 ## Fichiers
 
 - `index.html` : toute la page (HTML, CSS et JavaScript, sans dépendance à installer)
 - `robots.txt`, `sitemap.xml` : pour les moteurs de recherche
 
-## Mettre en ligne avec GitHub Pages
+## Hébergement
 
-Settings → Pages → Source : « Deploy from a branch », branche `main`, dossier `/ (root)`.
-Pour le domaine personnalisé : renseigner `compte-a-rebours-presidentielle.fr` dans Settings → Pages → Custom domain, puis configurer le DNS chez le registraire.
+GitHub Pages, branche `main`, dossier `/ (root)`. Toute modification d'un fichier est en ligne en une minute environ.
 
 ## Sources des données
 
