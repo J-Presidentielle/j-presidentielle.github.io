@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compte à rebours présidentielle 2027 : J-jours avant le vote</title>
+<meta name="claude:search" content="Compte à rebours en direct jusqu'au premier tour de l'élection présidentielle française du 18 avril 2027, toujours visible en haut de l'écran. Les photos des trois candidats en tête des sondages remplissent trois colonnes colorées avec leur score, puis les grandes idées de leur programme défilent dessous. Style soirée électorale télévisée, sombre et animé, avec un bulletin de vote blanc et une foire aux questions.">
+<meta name="description" content="Combien de jours avant la présidentielle 2027 ? Compte à rebours en direct jusqu'au premier tour du 18 avril 2027 et au second tour du 2 mai, avec la moyenne des sondages des trois premiers candidats.">
+<link rel="canonical" href="https://compte-a-rebours-presidentielle.fr/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://compte-a-rebours-presidentielle.fr/">
+<meta property="og:title" content="Compte à rebours présidentielle 2027">
+<meta property="og:description" content="Le décompte en direct jusqu'au premier tour du 18 avril 2027, avec les sondages des trois premiers.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c12">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Event","name":"Élection présidentielle 2027 : premier tour","startDate":"2027-04-18T08:00:00+02:00","endDate":"2027-04-18T20:00:00+02:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Country","name":"France"},"description":"Premier tour de l'élection présidentielle française."},
+ {"@type":"Event","name":"Élection présidentielle 2027 : second tour","startDate":"2027-05-02T08:00:00+02:00","endDate":"2027-05-02T20:00:00+02:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Country","name":"France"},"description":"Second tour de l'élection présidentielle française."},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"Quand a lieu l'élection présidentielle 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Le premier tour a lieu le dimanche 18 avril 2027 et le second tour le dimanche 2 mai 2027."}},
+  {"@type":"Question","name":"Jusqu'à quand peut-on s'inscrire sur les listes électorales ?","acceptedAnswer":{"@type":"Answer","text":"Jusqu'au vendredi 12 mars 2027, en ligne sur service-public.fr ou en mairie."}},
+  {"@type":"Question","name":"Qui est en tête des sondages pour 2027 ?","acceptedAnswer":{"@type":"Answer","text":"Au 8 décembre 2026, la moyenne des sondages du premier tour place Marine Le Pen (30,9 %) devant Jean-Luc Mélenchon (17,9 %) et David Lisnard (14,5 %)."}}
+ ]}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,600;62..125,800;62..125,900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: soirée électorale, vivante, sérieuse sur le fond.
+IDEA: le plateau du soir des résultats : trois colonnes de candidats qui descendent jusqu'à leur programme, le chrono toujours à l'antenne.
+PICTURE: trois photos pleine hauteur teintées, scores qui montent, bulletin blanc ; les colonnes se prolongent en fiches programme.
+COLOUR and TYPE: nuit #0b0c12, bleu RN, rouge LFI, sarcelle ; bulletin blanc. Archivo étroit pour les chiffres, large pour les noms.
+LAYOUT: barre fixe avec chrono ; héros 3 colonnes ; programmes en 3 colonnes (empilées sur mobile) ; FAQ ; pied.
+*/
+:root{color-scheme:dark;--bg:#0b0c12;--ink:#f5f4f0;--muted:#a9acbc;--paper:#fbfaf6;--bar:56px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:#fff}
+/* barre fixe */
+.bar{position:fixed;inset:0 0 auto;z-index:50;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(4vw,16px);background:#0b0c12d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
+.flag{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flag i{flex:none;width:26px;height:18px;border-radius:2px;background:linear-gradient(90deg,#1d3ec9 0 33.3%,#fff 0 66.6%,#e1252f 0)}
+.live{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#ff4757;animation:pulse 2s infinite;flex:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff475788}70%{box-shadow:0 0 0 10px #ff475700}100%{box-shadow:0 0 0 0 #ff475700}}
+/* héros */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;isolation:isolate;padding-top:var(--bar)}
+.cols,.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols{position:absolute;inset:0;z-index:-1}
+.col{position:relative;overflow:hidden;border-inline-end:1px solid #ffffff14}
+.ph{position:absolute;inset:28% 0 0;width:100%;height:72%;object-fit:cover;object-position:50% 8%;transform:scale(1.12) translateY(var(--py,0px));animation:kb 22s ease-in-out infinite alternate;will-change:transform}
+.col:nth-child(2) .ph{animation-delay:-7s}.col:nth-child(3) .ph{animation-delay:-14s}
+@keyframes kb{to{transform:scale(1.02) translateY(var(--py,0px))}}
+.col::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 28%,#0b0c1200 calc(28% + 110px),#0b0c1200 60%,color-mix(in srgb,var(--c) 40%,var(--bg)) 100%)}
+.fill{position:absolute;z-index:2;inset-inline:0;bottom:0;height:0;opacity:.3;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 30%,color-mix(in srgb,var(--c) 70%,#000));transition:height 1.8s cubic-bezier(.2,.8,.2,1)}
+.heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-top:clamp(12px,3vh,36px)}
+.who{text-align:center;padding:0 8px;opacity:0;transform:translateY(16px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.who:nth-child(2){animation-delay:.12s}.who:nth-child(3){animation-delay:.24s}
+@keyframes up{to{opacity:1;transform:none}}
+.rank{display:inline-block;font-weight:800;font-size:14px;color:var(--bg);background:color-mix(in srgb,var(--c) 60%,#fff);border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.name{font-stretch:125%;font-weight:900;font-size:clamp(18px,4.2vw,52px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 18px #000c}
+.party{color:var(--muted);font-size:clamp(13px,1.3vw,16px);margin-top:6px}
+.pct{font-stretch:62%;font-weight:900;line-height:.9;font-size:clamp(52px,min(12vw,17vh),180px);margin-top:clamp(6px,1.5vh,16px);text-shadow:0 6px 30px #0008;font-variant-numeric:tabular-nums}
+.pct small{font-size:.38em;vertical-align:.95em;margin-inline-start:.04em}
+.hero main{display:grid;place-items:end center;padding:clamp(24px,6vh,120px) 16px clamp(16px,3vh,32px)}
+.ballot{width:min(600px,100%);background:var(--paper);color:#1a1a1f;border-radius:6px;padding:clamp(20px,2.6vw,28px);box-shadow:0 30px 80px #000a;text-align:center;position:relative;animation:drop 1s .3s cubic-bezier(.2,.9,.25,1.1) both}
+@keyframes drop{from{opacity:0;transform:translateY(40px) rotate(2deg)}to{opacity:1;transform:rotate(-1.2deg)}}
+.ballot::before{content:"";position:absolute;inset:10px;border:1.5px solid #1a1a1f22;border-radius:3px;pointer-events:none}
+.ballot h1{margin:0;font-stretch:112%;font-weight:900;font-size:clamp(26px,4.4vw,44px);line-height:1.05;text-wrap:balance}
+.ballot h1 .k{display:block;font-size:.42em;font-weight:700;color:#55576a;font-stretch:100%;margin-bottom:4px}
+.sub{margin:6px 0 16px;color:#55576a;font-size:clamp(15px,1.6vw,17px)}
+.clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
+.u{background:#14151d;color:#fff;border-radius:6px;padding:clamp(10px,1.8vw,16px) 4px 10px;position:relative;overflow:hidden}
+.u::after{content:"";position:absolute;inset-inline:0;top:50%;height:1px;background:#ffffff1a}
+.u span{display:block;font-stretch:62%;font-weight:900;font-size:clamp(40px,min(9vw,8vh),72px);line-height:1;font-variant-numeric:tabular-nums}
+.u span.flip{animation:flip .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes flip{from{transform:translateY(-35%);opacity:.2}to{transform:none;opacity:1}}
+.u em{display:block;font-style:normal;font-size:13px;color:#b9bccb;margin-top:6px}
+.tours{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin-top:14px;font-size:15px;color:#33343f}
+.tours b{font-weight:800}
+.tours .on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#e1252f;margin-inline-end:7px;vertical-align:1px}
+/* bulletin réduit qui glisse en haut */
+.card{position:fixed;z-index:60;left:50%;top:8px;width:min(560px,calc(100% - 16px));background:var(--paper);color:#1a1a1f;text-decoration:none;border-radius:6px;padding:8px 10px 8px 16px;box-shadow:0 14px 40px #000b;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;transform:translate(-50%,calc(-100% - 20px));transition:transform .5s cubic-bezier(.2,.9,.25,1.15);pointer-events:none}
+.card.on{transform:translate(-50%,0) rotate(-.8deg);pointer-events:auto}
+.card p{margin:0;font-size:13px;line-height:1.25;text-align:start;color:#55576a;font-weight:600}
+.card p b{display:block;font-size:17px;font-weight:900;font-stretch:112%;color:#1a1a1f}
+.card .clock{gap:5px}
+.card .u{padding:4px 2px 3px;border-radius:5px;text-align:center}
+.card .u::after{display:none}
+.card .u span{font-size:26px}
+.card .u em{font-size:12px;margin-top:0}
+.bar{transition:transform .4s}
+.bar.off{transform:translateY(-100%)}
+/* flèche + page des autres candidats */
+.more{position:fixed;z-index:90;top:6px;right:max(1vw,8px);height:44px;padding:0 10px 0 16px;border-radius:99px;border:1px solid #ffffff2a;background:#1a1c27;color:#fff;font:700 14px/1 Archivo,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 6px 20px #0007;transition:background .2s;white-space:nowrap}
+.more:hover{background:#2a2d3c}.more:focus-visible,.nav button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.more i{font:800 22px/1 Archivo,sans-serif;font-style:normal;display:block}
+.more .back{display:none}
+body.open .more i{transform:rotate(180deg)}
+body.open .more{flex-direction:row-reverse;padding:0 16px 0 10px}
+body.open .more .go{display:none}body.open .more .back{display:inline}
+.more .short{display:none}
+.bar{padding-right:calc(max(1vw,8px) + 190px)}
+body.open{overflow:hidden}
+.page{position:fixed;inset:0;z-index:80;background:var(--bg);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;transition:opacity .9s ease,visibility 0s linear .9s;visibility:hidden}
+body.open .page{opacity:1;visibility:visible;transition:opacity .9s ease,visibility 0s}
+.hero,#programmes,.faq,footer{transition:opacity .9s ease,filter .9s ease}
+body.open .hero,body.open #programmes{opacity:.35}
+body.swiping .page{visibility:visible;transition:none}
+body.swiping{overflow:hidden}
+.hero,#programmes,.faq,footer{transform-origin:left center}
+body.anim .page,body.anim .hero,body.anim #programmes,body.anim .faq,body.anim footer{transition:none!important}
+body.open .card{z-index:85}
+@media(max-width:1100px){body.open .phead h2{visibility:hidden}}
+.page.drag{transition:none}
+.phead{position:sticky;top:0;z-index:5;height:var(--bar);display:flex;align-items:center;gap:12px;padding:0 calc(max(1vw,8px) + 190px) 0 max(4vw,16px);background:#0b0c12e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid #ffffff12}
+.phead h2{margin:0;font-stretch:112%;font-weight:900;font-size:clamp(17px,2.2vw,22px);white-space:nowrap}
+.phead p{margin:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rail{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.oc{flex:0 0 calc(100% / 3);scroll-snap-align:start;min-width:0;border-inline-end:1px solid #ffffff14}
+.ohero{position:relative;overflow:hidden;isolation:isolate;height:calc(100vh - var(--bar) - 69px);height:calc(100svh - var(--bar) - 69px);min-height:420px}
+.ohero .ph{inset:34% 0 0;height:66%;animation:none;transform:scale(1.04)}
+.ohero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg) 0%,var(--bg) 34%,#0b0c1200 calc(34% + 110px),#0b0c1200 60%,color-mix(in srgb,var(--c) 40%,var(--bg)) 100%)}
+.ohero .who{position:relative;z-index:3;padding-top:clamp(34px,5vh,48px);opacity:1;transform:none;animation:none}
+.site{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 10px;margin-top:16px;min-height:44px;padding:10px 16px;border-radius:10px;background:color-mix(in srgb,var(--c) 55%,#0b0c12);border:1px solid color-mix(in srgb,var(--c) 60%,#fff3);color:#fff;text-decoration:none;font-weight:700;font-size:15px;transition:background .2s}
+.site:hover{background:color-mix(in srgb,var(--c) 75%,#0b0c12)}.site:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.site small{font-weight:500;font-size:13px;color:#ffffffc0;white-space:nowrap}
+.ohero .name{font-size:clamp(18px,3.4vw,46px)}
+.ohero .pct{font-size:clamp(48px,min(10vw,14vh),150px)}
+.oprog{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 40%,var(--bg)) 0,color-mix(in srgb,var(--c) 14%,var(--bg)) 240px,var(--bg) 100%);padding:16px clamp(12px,2vw,28px) 40px;min-height:100%}
+.oprog .warn{margin:0 0 4px;font-size:13px;color:var(--muted)}
+.nav{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;padding:10px 16px 14px;background:#0b0c12e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #ffffff12;font-size:13px;color:var(--muted)}
+.nav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff2a;background:#1a1c27;color:#fff;font:800 20px/1 Archivo,sans-serif;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#ffffff33;transition:background .2s,width .2s}.dots i.on{background:#fff;width:18px;border-radius:4px}
+.hint{animation:nudge 1.6s ease-in-out 3}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.cue{display:block;margin:14px auto 0;width:max-content;color:#fff;text-decoration:none;font-size:14px;font-weight:600;padding:10px 16px;border-radius:99px;background:#ffffff14;border:1px solid #ffffff22}
+.cue span{display:inline-block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+/* programmes */
+.progs{position:relative}
+.pcol{--t:color-mix(in srgb,var(--c) 40%,var(--bg));background:linear-gradient(180deg,var(--t) 0,color-mix(in srgb,var(--c) 14%,var(--bg)) 260px,var(--bg) 100%);padding:28px clamp(14px,2.2vw,32px) 56px;border-inline-end:1px solid #ffffff14}
+.ptop{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.ptop img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid color-mix(in srgb,var(--c) 60%,#fff);flex:none}
+.ptop h2{margin:0;font-stretch:112%;font-weight:900;font-size:clamp(20px,2vw,26px);line-height:1.1}
+.ptop p{margin:0;font-size:13px;color:var(--muted)}
+.idea{background:#ffffff0b;border:1px solid #ffffff14;border-radius:10px;padding:14px 16px;margin-top:12px;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),background .2s}
+.idea.in{opacity:1;transform:none}
+.idea:hover{background:#ffffff14}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--c) 45%,#fff);margin-bottom:2px}
+.idea p{margin:0;font-size:16px;line-height:1.45}
+.note{grid-column:1/-1;font-size:13px;color:var(--muted);text-align:center;padding:16px max(5vw,16px) 0;background:var(--bg)}
+/* faq */
+.faq{padding:clamp(32px,5vw,64px) max(5vw,16px);border-top:1px solid #ffffff12}
+.faq>div{max-width:760px;margin:0 auto}
+.faq h2{font-stretch:112%;font-weight:900;font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 20px}
+.faq h3{font-size:18px;font-weight:800;margin:24px 0 4px}
+.faq p{margin:0;color:#c9cbd6;max-width:68ch}
+footer{padding:20px max(4vw,16px) 28px;font-size:13px;color:var(--muted);text-align:center;border-top:1px solid #ffffff12}
+@media(max-width:760px){
+  .progs{grid-template-columns:minmax(0,1fr)}
+  .pcol{border-inline-end:0;padding-top:24px}
+}
+@media(max-width:600px){
+  .live span{display:none}
+  .oc{flex-basis:50%}.oc .name{font-stretch:100%;font-size:18px}.oprog .idea p{font-size:14px}.oprog .idea{padding:12px}
+  .more .long{display:none}.more .short{display:inline}.more{padding:0 8px 0 12px}body.open .more{padding:0 12px 0 8px}
+  .bar,.phead{padding-right:110px}
+  .hint{display:none}
+  .flag{font-size:13px}.flag span{max-width:42vw;overflow:hidden;text-overflow:ellipsis}
+  .rank{font-size:13px;padding:1px 9px}.party{display:none}
+  .hero main{padding-top:290px}
+  .u em{font-size:12px}
+  .card{left:8px;width:calc(100% - 118px);transform:translateY(calc(-100% - 20px))}.card.on{transform:rotate(-.8deg)}
+  .card{grid-template-columns:minmax(0,1fr);gap:4px;padding:7px 8px}.card p{text-align:center}.card p b{display:inline;font-size:15px}.card .u span{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.who,.idea{opacity:1;transform:none}.ballot{transform:none}}
+</style>
+</head>
+<body>
+<button class="more" id="more" aria-expanded="false" aria-controls="autres"><span class="go"><span class="long">Autres candidats</span><span class="short">Autres</span></span><span class="back"><span class="long">Les 3 premiers</span><span class="short">Top 3</span></span><i aria-hidden="true">›</i></button>
+<section class="page" id="autres" aria-label="Les autres candidats" aria-hidden="true">
+  <div class="phead"><h2>Les autres candidats</h2></div>
+  <div class="rail" id="rail"></div>
+  <div class="nav"><button id="prev" aria-label="Candidats précédents">‹</button><span class="dots" id="dots"></span><span class="hint">Sondage Odoxa du 2-3 décembre 2026 · glissez pour voir la suite</span><button id="next" aria-label="Candidats suivants">›</button></div>
+</section>
+<header class="bar" id="bar">
+  <a class="flag" href="#top"><i></i><span>compte-a-rebours-presidentielle.fr</span></a>
+  <div class="live"><b class="dot"></b><span>Moyenne des sondages au 8 décembre 2026</span></div>
+</header>
+<a class="card" id="card" href="#top" aria-hidden="true" tabindex="-1">
+  <p>Présidentielle 2027 <b id="mlbl">Premier tour dans</b></p>
+  <div class="clock">
+    <div class="u"><span id="md">–</span><em>jours</em></div>
+    <div class="u"><span id="mh">–</span><em>heures</em></div>
+    <div class="u"><span id="mm">–</span><em>minutes</em></div>
+    <div class="u"><span id="ms">–</span><em>secondes</em></div>
+  </div>
+</a>
+
+<section class="hero" id="top">
+  <div class="cols" id="cols" aria-hidden="true"></div>
+  <div class="heads" id="heads"></div>
+  <main>
+    <div>
+      <section class="ballot" id="ballot" aria-live="off">
+        <h1><span class="k">Présidentielle 2027</span> <span id="title">Premier tour dans</span></h1>
+        <p class="sub" id="sub">Dimanche 18 avril 2027, ouverture des bureaux à 8 h</p>
+        <div class="clock">
+          <div class="u"><span id="d">–</span><em>jours</em></div>
+          <div class="u"><span id="h">–</span><em>heures</em></div>
+          <div class="u"><span id="m">–</span><em>minutes</em></div>
+          <div class="u"><span id="s">–</span><em>secondes</em></div>
+        </div>
+        <div class="tours">
+          <span id="t1" class="on"><b>1er tour</b> · 18 avril</span>
+          <span id="t2"><b>2nd tour</b> · 2 mai</span>
+          <span><b>Inscriptions</b> · jusqu'au 12 mars</span>
+        </div>
+      </section>
+      <a class="cue" href="#programmes">Leurs programmes <span>↓</span></a>
+    </div>
+  </main>
+</section>
+
+<section id="programmes">
+  <div class="progs" id="progs"></div>
+  <p class="note">Synthèse de propositions relayées par la presse et les sites de suivi de campagne en décembre 2026. Les programmes peuvent encore évoluer : référez-vous aux documents officiels des candidats.</p>
+</section>
+
+<section class="faq">
+  <div>
+    <h2>Présidentielle 2027 : les dates à retenir</h2>
+    <h3>Quand a lieu l'élection présidentielle 2027 ?</h3>
+    <p>Le premier tour a lieu le dimanche 18 avril 2027, le second tour le dimanche 2 mai 2027. Les bureaux de vote ouvrent à 8 h et ferment au plus tard à 20 h.</p>
+    <h3>Jusqu'à quand peut-on s'inscrire sur les listes électorales ?</h3>
+    <p>Jusqu'au vendredi 12 mars 2027, en ligne sur <a href="https://www.service-public.fr/particuliers/vosdroits/R16396">service-public.fr</a> ou en mairie.</p>
+    <h3>Qui est en tête des sondages ?</h3>
+    <p>Au 8 décembre 2026, la moyenne des sondages du premier tour place Marine Le Pen (30,9 %) devant Jean-Luc Mélenchon (17,9 %) et David Lisnard (14,5 %). Une intention de vote mesure l'opinion à un moment donné : ce n'est pas une prévision du résultat.</p>
+  </div>
+</section>
+
+<footer>
+  Sondages : moyenne <a href="https://sondax.fr/">sondax.fr</a> (màj 08/12/2026). Dates : <a href="https://www.info.gouv.fr/actualite/presidentielle-2027-date-a-retenir-et-informations-cles">info.gouv.fr</a>.<br>
+  Autres candidats : sondage <a href="https://sondax.fr/sondages/odoxa-2026-12-03.html">Odoxa</a> (2-3/12/2026).<br>
+  Programmes : synthèse d'après <a href="https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841">LCP</a>, <a href="https://lhemicycle.com/">lhemicycle.com</a>, <a href="https://votons-2027.fr/">votons-2027.fr</a>, <a href="https://voteren2027.fr/">voteren2027.fr</a>.<br>
+  Photos via Wikimedia Commons : <a href="https://commons.wikimedia.org/wiki/File:Marine_Le_Pen_2025_(cropped).jpg">Marine Le Pen</a> (Vox España, CC0), <a href="https://commons.wikimedia.org/wiki/File:Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_(cropped).jpg">Jean-Luc Mélenchon</a> (jlm2017.fr, CC BY 4.0), <a href="https://commons.wikimedia.org/wiki/File:David_Lisnard_en_2026.jpg">David Lisnard</a> (Grégor Sauvagère, CC BY-SA 4.0).<br>
+  Photos des autres candidats via Wikimedia Commons : Raphaël Glucksmann (© European Union 2024, source : Parlement européen), Édouard Philippe (Wasasaq8, CC0), Éric Zemmour (Anh De France, CC0), Teddy Riner (Georges Biard, CC BY-SA 3.0), Marine Tondelier (Selbymay, CC BY 4.0), Nicolas Dupont-Aignan (Debout la France, CC BY-SA 4.0), Fabien Roussel (Zouhair Nakara, CC BY-SA 4.0), Nathalie Arthaud (Kokluts, CC BY-SA 4.0).
+</footer>
+
+<script>
+{
+  const cands = [
+    {name:'Marine Le Pen', site:'https://rassemblementnational.fr', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/960px-Marine_Le_Pen_2025_%28cropped%29.jpg', party:'Rassemblement national', pct:30.9, c:'#2b46c4', ideas:[
+      ['Retraites','Abrogation de la réforme de 2023 : retour de l\'âge légal à 62 ans, départ plus tôt pour les carrières longues.'],
+      ['Pouvoir d\'achat','TVA ramenée de 20 % à 5,5 % sur les carburants, l\'électricité et le gaz.'],
+      ['Immigration','Forte baisse de l\'immigration légale, fin du droit du sol automatique, priorité nationale pour le logement social et certaines aides.'],
+      ['Sécurité','Peines planchers pour les récidivistes, expulsion des délinquants étrangers, présomption de légitime défense pour les policiers.'],
+      ['Institutions','Recours élargi au référendum, dont un référendum d\'initiative citoyenne, et scrutin proportionnel.'],
+      ['Europe','Rester dans l\'UE et l\'euro, mais réduire ses compétences et la contribution française à son budget.'],
+      ['Énergie','Relance massive du nucléaire avec de nouveaux réacteurs, arrêt des nouveaux projets éoliens.']
+    ]},
+    {name:'Jean-Luc Mélenchon', site:'https://lafranceinsoumise.fr', img:'https://upload.wikimedia.org/wikipedia/commons/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg', party:'La France insoumise', pct:17.9, c:'#d6322b', ideas:[
+      ['Salaires','Forte hausse du SMIC indexé sur l\'inflation, écart de salaire limité de 1 à 20 dans une entreprise.'],
+      ['Retraites','Abrogation de la réforme de 2023, puis retraite à 60 ans à taux plein après 40 annuités.'],
+      ['Impôts','Rétablissement de l\'ISF et impôt sur le revenu plus progressif, avec 14 tranches au lieu de 5.'],
+      ['Institutions','Passage à une 6e République par une Assemblée constituante, Assemblée élue à la proportionnelle.'],
+      ['Écologie','Sortie du nucléaire et objectif 100 % renouvelables, rénovation massive des logements.'],
+      ['Logement','Construction massive de logements abordables et réquisition des logements vacants.'],
+      ['International','Sortie du commandement intégré de l\'OTAN.']
+    ]},
+    {name:'David Lisnard', site:'https://www.unenouvelleenergie.fr', img:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/960px-David_Lisnard_en_2026.jpg', party:'Nouvelle Énergie', pct:14.5, c:'#0f9c95', ideas:[
+      ['Dépenses publiques','Forte baisse de la dépense publique, non-remplacement de nombreux départs de fonctionnaires, suppression des ARS.'],
+      ['Impôts','Baisse des impôts de production et de l\'impôt sur les sociétés, baisse de la CSG sur les revenus du travail.'],
+      ['Retraites','Ajout d\'un étage de retraite par capitalisation obligatoire.'],
+      ['Immigration','Forte réduction des titres de séjour, fin de l\'accord franco-algérien de 1968 et du droit du sol automatique, suppression de l\'AME.'],
+      ['Sécurité','Perpétuité réelle pour les crimes les plus graves et nouvelles places de prison.'],
+      ['Logement','Suppression du DPE, abrogation des lois SRU et ZAN, urbanisme simplifié.'],
+      ['Énergie et défense','Réacteurs prolongés et nouveaux EPR ; budget de défense au-delà de 3 % du PIB, maintien dans l\'OTAN et l\'UE.']
+    ]}
+  ];
+  const IMG = {"lepen": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Marine_Le_Pen_2025_%28cropped%29.jpg/960px-Marine_Le_Pen_2025_%28cropped%29.jpg", "melenchon": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Jean_Luc_M%C3%A9lenchon_en_mai_2026-_55261894422_%28cropped%29.jpg", "lisnard": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/David_Lisnard_en_2026.jpg/960px-David_Lisnard_en_2026.jpg", "glucksmann": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg/960px-1720448398743_20240708_GLUCKSMANN_Raphael_FR_006.jpg", "philippe": "https://upload.wikimedia.org/wikipedia/commons/a/a3/Edouard_Philippe_3x4_crop.jpg", "zemmour": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg/960px-Portrait_d%27%C3%89ric_Zemmour%2C_avril_2022.jpg", "riner": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Teddy_Riner_Cannes_2016.jpg", "tondelier": "https://upload.wikimedia.org/wikipedia/commons/6/60/Huma2023MarineTondelier_%28cropped%29.jpg", "dupont-aignan": "https://upload.wikimedia.org/wikipedia/commons/1/13/Nicolas_Dupont-Aignan%2C_homme_politique_fran%C3%A7ais.jpg", "roussel": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Roussel_Fabien_1.jpg", "arthaud": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Nathalie_Arthaud_%28LO%29_19-05-2024.jpg"};
+  const esc = t => t.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const siteLink = (u)=>u?`<a class="site" href="${u}" target="_blank" rel="noopener">Site officiel et programme <small>${u.replace(/^https:\/\/(www\.)?/,'')} ↗</small></a>`:'';
+  const fr = n => n.toLocaleString('fr-FR',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const cols = document.getElementById('cols');
+  cols.innerHTML = cands.map(k=>`<div class="col" style="--c:${k.c}"><img class="ph" src="${k.img}" alt="" referrerpolicy="no-referrer"><div class="fill"></div></div>`).join('');
+  document.getElementById('heads').innerHTML = cands.map((k,i)=>`
+    <div class="who" style="--c:${k.c}"><span class="rank">${i+1}<sup>${i?'e':'re'}</sup></span><div class="name">${esc(k.name)}</div><div class="party">${esc(k.party)}</div>
+      <div class="pct"><span data-v="${k.pct}">0,0</span><small>%</small></div></div>`).join('');
+  document.getElementById('progs').innerHTML = cands.map(k=>`
+    <article class="pcol" style="--c:${k.c}">
+      <div class="ptop"><img src="${k.img}" alt="" referrerpolicy="no-referrer"><div><h2>${esc(k.name)}</h2><p>${esc(k.party)} · ${fr(k.pct)} %</p></div></div>
+      ${k.ideas.map(([t,d])=>`<div class="idea"><span class="tag">${esc(t)}</span><p>${esc(d)}</p></div>`).join('')}
+      ${siteLink(k.site)}
+    </article>`).join('');
+
+  // montée des colonnes et des scores
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    cols.querySelectorAll('.fill').forEach((el,i)=>el.style.height=(cands[i].pct/40*100).toFixed(1)+'%');
+  }));
+  const nums = document.querySelectorAll('.pct span[data-v]');
+  const t0 = performance.now(), dur = reduce ? 0 : 1800;
+  const count = now => {
+    const p = dur ? Math.min(1,(now-t0)/dur) : 1, e = 1-Math.pow(1-p,3);
+    nums.forEach(n => n.textContent = fr(+n.dataset.v*e));
+    if (p < 1) requestAnimationFrame(count);
+  };
+  requestAnimationFrame(count);
+
+  // page des autres candidats
+  const others = [
+    ['Raphaël Glucksmann','Place publique',11.5,'#e0457b','glucksmann','https://place-publique.eu',[
+      ['Écologie','Plan des 100 premiers jours pour sortir des énergies fossiles, en gardant le nucléaire en complément des renouvelables.'],
+      ['Impôts','Moins taxer les revenus du travail et davantage les gros héritages.'],
+      ['Jeunesse','Service civique obligatoire et réforme de l\'école.'],
+      ['Institutions','Recours à une convention citoyenne pour associer les Français aux grandes décisions.']],''],
+    ['Édouard Philippe','Horizons',9.0,'#2f9bd6','philippe','https://horizonsleparti.fr',[
+      ['Dépenses publiques','Forte baisse de la dépense publique, dont la suppression de 250 000 postes de fonctionnaires.'],
+      ['Travail','Fin des 35 heures.'],
+      ['Retraites','Introduction d\'une part de retraite par capitalisation.'],
+      ['École','Réforme massive de l\'école, avec plus d\'autonomie pour les établissements.'],
+      ['Famille','Nouvelles aides pour les familles.']],''],
+    ['Éric Zemmour','Reconquête',3.5,'#5a4a8f','zemmour','https://www.parti-reconquete.fr',[
+      ['Immigration','Forte réduction de l\'immigration, au cœur de son projet.'],
+      ['Sécurité','Plus de moyens pour les forces de l\'ordre et une politique pénale plus sévère.'],
+      ['Impôts','Baisse des impôts des ménages et des entreprises.'],
+      ['Identité','Laïcité renforcée et défense de la culture française.']],'Programme complet pas encore publié.'],
+    ['Teddy Riner','Sans étiquette',3.0,'#8a8fa8','riner','',[
+      ['Salaires','Alléger les cotisations pour réduire l\'écart entre salaire brut et net.'],
+      ['Travail','Pouvoir travailler plus en sortant du cadre des 35 heures, sans les supprimer.'],
+      ['Retraites','Réforme qui tient compte de la pénibilité, en gardant la répartition, avec une part possible de capitalisation.'],
+      ['Justice','Nouvelles places de prison et meilleures conditions de détention.']],'Se dit « ni de droite, ni de gauche ». Programme complet pas encore publié.'],
+    ['Marine Tondelier','Les Écologistes',2.0,'#3aa357','tondelier','https://lesecologistes.fr',[
+      ['Énergie','Transition rapide vers 100 % d\'énergies renouvelables d\'ici 2050.'],
+      ['Santé','Faire de la santé environnementale un droit fondamental.'],
+      ['Climat','Fonds national pour aider les régions et les habitants les plus exposés au changement climatique.'],
+      ['Démocratie','Réforme fiscale plus juste et démocratie participative renforcée.']],''],
+    ['Nicolas Dupont-Aignan','Debout la France',2.0,'#4b5fa8','dupont-aignan','https://www.debout-la-france.fr',[
+      ['Industrie','Relocalisation industrielle et baisse des charges pour les PME.'],
+      ['Pouvoir d\'achat','Baisse de la TVA sur les produits de première nécessité.'],
+      ['Souveraineté','Reprendre du pouvoir de décision face à l\'Union européenne.'],
+      ['Énergie','Transition énergétique en préservant le nucléaire.']],''],
+    ['Fabien Roussel','Parti communiste',1.0,'#c8202f','roussel','https://www.pcf.fr',[
+      ['Salaires','Forte hausse des salaires et du SMIC.'],
+      ['Impôts','Fiscalité plus progressive et taxation des dividendes.'],
+      ['Économie','Nationalisations dans les secteurs stratégiques.']],'Programme 2027 pas encore publié : grandes orientations de sa campagne.'],
+    ['Nathalie Arthaud','Lutte ouvrière',0.5,'#a3161f','arthaud','https://www.lutte-ouvriere.org',[
+      ['Économie','Nationalisation des grandes entreprises et des banques.'],
+      ['Emploi','Interdiction des licenciements dans les entreprises qui font des bénéfices.'],
+      ['Impôts','Taxation des grandes fortunes et des entreprises pour financer les services publics.']],'']
+  ];
+  const rail = document.getElementById('rail');
+  rail.innerHTML = others.map(([n,p,v,c,f,site,ideas,warn],i)=>`
+    <div class="oc" style="--c:${c}">
+      <div class="ohero"><img class="ph" src="${IMG[f]}" alt="" loading="lazy"><div class="fill" data-h="${(v/40*100).toFixed(1)}"></div>
+        <div class="who"><span class="rank">${i+4}<sup>e</sup></span><div class="name">${esc(n)}</div><div class="party">${esc(p)}</div>
+        <div class="pct">${fr(v)}<small>%</small></div></div></div>
+      <div class="oprog"><div class="ptop"><img src="${IMG[f]}" alt="" loading="lazy"><div><h2>${esc(n)}</h2><p>${esc(p)} · ${fr(v)} %</p></div></div>${warn?`<p class="warn">${esc(warn)}</p>`:''}${ideas.map(([t,d])=>`<div class="idea in"><span class="tag">${esc(t)}</span><p>${esc(d)}</p></div>`).join('')}${siteLink(site)}</div>
+    </div>`).join('');
+  const ocs = [...rail.children], dots = document.getElementById('dots');
+  const per = () => Math.max(1, Math.round(rail.clientWidth / ocs[0].clientWidth));
+  const pages = () => Math.max(1, ocs.length - per() + 1);
+  const drawDots = () => { const n = pages(), i = Math.round(rail.scrollLeft / ocs[0].clientWidth);
+    dots.innerHTML = Array.from({length:n},(_,k)=>`<i class="${k===Math.min(i,n-1)?'on':''}"></i>`).join('');
+    document.getElementById('prev').disabled = i <= 0; document.getElementById('next').disabled = i >= n-1; };
+  const go = d => rail.scrollBy({left: d * ocs[0].clientWidth, behavior: reduce ? 'auto' : 'smooth'});
+  document.getElementById('prev').addEventListener('click', () => go(-1));
+  document.getElementById('next').addEventListener('click', () => go(1));
+  rail.addEventListener('scroll', drawDots, {passive:true}); addEventListener('resize', drawDots);
+  const more = document.getElementById('more'), page = document.getElementById('autres');
+  const homeEls = [...document.querySelectorAll('.hero,#programmes,.faq,footer')];
+  const isOpen = () => document.body.classList.contains('open');
+  const EASE = 'cubic-bezier(.4,0,.2,1)', DUR = 900;
+  let pendFrom = null, pendHome = null, pendF = null, state = null;
+  // transition effacée : une page s'estompe pendant que l'autre apparaît (fondu enchaîné)
+  let animT = 0;
+  const animate = open => {
+    document.body.classList.add('anim'); clearTimeout(animT); animT = setTimeout(() => document.body.classList.remove('anim'), DUR + 80);
+    const pFrom = pendFrom ?? (open ? 0 : 1);
+    if (open) {
+      page.animate([{opacity:pFrom,visibility:'visible',filter:'blur(6px)',transform:'scale(1.015)'},{opacity:1,filter:'blur(0px)',transform:'scale(1)'}],{duration:DUR,easing:EASE});
+      homeEls.forEach((el,i) => el.animate([{opacity:pendHome?.[i] ?? 1,filter:'blur(0px)'},{opacity:0,filter:'blur(6px)'}],{duration:DUR*.8,easing:EASE}));
+      ocs.slice(0,3).forEach((o,i) => o.querySelector('.who')?.animate([{opacity:0},{opacity:0,offset:.3+i*.08},{opacity:1}],{duration:DUR+i*80,easing:EASE}));
+    } else {
+      // retour 2 → 1 retenu et à plat : simple fondu d'opacité, sans flou, sans zoom ni cascade
+      const FLAT = 'cubic-bezier(.33,0,.2,1)', DUR2 = 650;
+      page.animate([{opacity:pFrom,visibility:'visible',filter:'none',transform:'none'},{opacity:0,visibility:'visible',filter:'none',transform:'none'}],{duration:DUR2,easing:FLAT});
+      homeEls.forEach(el => el.animate([{opacity:0,filter:'none',transform:'none'},{opacity:1,filter:'none',transform:'none'}],{duration:DUR2,easing:FLAT}));
+    }
+  };
+  const apply = () => {
+    const open = location.hash === '#autres-candidats';
+    if (state !== null && open !== state && !reduce) animate(open);
+    pendFrom = pendHome = pendF = null; state = open;
+    document.body.classList.toggle('open', open);
+    more.setAttribute('aria-expanded', open); page.setAttribute('aria-hidden', !open);
+    rail.querySelectorAll('.fill').forEach(f => f.style.height = open ? f.dataset.h + '%' : '0');
+    if (open) drawDots();
+    dispatchEvent(new Event('scroll'));
+  };
+  // retour 2 → 1 : glisser fort vers la droite depuis le premier candidat (avec résistance)
+  let sx=0, sy=0, st=0, dx=0, pull=false, px=0;
+  page.addEventListener('touchstart', e => { const t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=performance.now(); dx=0; px=0; pull = rail.scrollLeft <= 2; }, {passive:true});
+  page.addEventListener('touchmove', e => {
+    if (!pull) return; const t=e.touches[0]; dx=t.clientX-sx; const dy=t.clientY-sy;
+    if (dx > 10 && Math.abs(dx) > Math.abs(dy)*1.2) { page.classList.add('drag'); px = 1-.45*(1-Math.exp(-dx/320)); page.style.opacity=px.toFixed(3); }
+    else if (Math.abs(dy) > 20) pull=false;
+  }, {passive:true});
+  page.addEventListener('touchend', () => {
+    const v = dx / Math.max(1, performance.now()-st);
+    page.classList.remove('drag'); page.style.opacity='';
+    if (pull && (dx > 220 || (dx > 120 && v > 1.1))) { pendFrom = px || null; location.hash=''; }
+    else if (px && px < 1 && !reduce) page.animate([{opacity:px},{opacity:1}],{duration:300,easing:'ease-out'});
+    pull=false;
+  });
+  let wx=0, wt=0;
+  rail.addEventListener('wheel', e => {
+    if (rail.scrollLeft > 2 || e.deltaX >= 0) { wx=0; return; }
+    const now=performance.now(); if (now-wt > 400) wx=0; wt=now; wx+=e.deltaX;
+    if (wx < -480) { wx=0; location.hash=''; }
+  }, {passive:true});
+  more.addEventListener('click', () => { location.hash = isOpen() ? '' : 'autres-candidats'; });
+  addEventListener('hashchange', apply); apply();
+  addEventListener('keydown', e => {
+    if (!isOpen()) return;
+    if (e.key === 'Escape') location.hash = '';
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  // aller 1 → 2 : la page 2 suit le doigt puis bascule
+  let hx0=0, hy0=0, ht0=0, hdx=0, hmode=0;
+  const finishSwipe = go => {
+    const w = innerWidth;
+    const pageOp = +(page.style.opacity || 0), homeOp = homeEls.map(el => +(el.style.opacity || 1));
+    document.body.classList.remove('swiping'); page.style.opacity=''; homeEls.forEach(el => { el.style.opacity=''; });
+    if (go) { pendFrom = pageOp; pendHome = homeOp; location.hash = 'autres-candidats'; }
+    else if (!reduce) {
+      page.animate([{opacity:pageOp,visibility:'visible'},{opacity:0,visibility:'visible'}],{duration:300,easing:'ease-out'});
+      homeEls.forEach((el,i) => el.animate([{opacity:homeOp[i]},{opacity:1}],{duration:300,easing:'ease-out'}));
+    }
+  };
+  addEventListener('touchstart', e => { if (isOpen()) return; const t=e.touches[0]; hx0=t.clientX; hy0=t.clientY; ht0=performance.now(); hdx=0; hmode=0; }, {passive:true});
+  addEventListener('touchmove', e => {
+    if (isOpen() || hmode < 0) return;
+    const t=e.touches[0], dx=t.clientX-hx0, dy=t.clientY-hy0;
+    if (!hmode) {
+      if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { hmode=-1; return; }
+      if (dx < -12 && -dx > Math.abs(dy)*1.3) { hmode=1; document.body.classList.add('swiping'); } else return;
+    }
+    hdx = Math.min(0, dx); const w = innerWidth, p = Math.min(1, -hdx/w);
+    const q = Math.min(1, p*2.2);
+    page.style.opacity = (q*.85).toFixed(3);
+    homeEls.forEach(el => { el.style.opacity = (1-q*.7).toFixed(3); });
+  }, {passive:true});
+  addEventListener('touchend', () => {
+    if (hmode !== 1) { hmode=0; return; }
+    hmode=0; const v = -hdx / Math.max(1, performance.now()-ht0);
+    finishSwipe(-hdx > 90 || (-hdx > 40 && v > .5));
+  });
+  let hwx=0, hwt=0;
+  addEventListener('wheel', e => {
+    if (isOpen() || Math.abs(e.deltaX) < Math.abs(e.deltaY) || e.deltaX <= 0) { hwx=0; return; }
+    const now=performance.now(); if (now-hwt > 400) hwx=0; hwt=now; hwx+=e.deltaX;
+    if (hwx > 260) { hwx=0; hdx=-1; finishSwipe(true); }
+  }, {passive:true});
+
+  // apparition des idées
+  const ideaObs = new IntersectionObserver(es=>es.forEach(e=>{
+    if (e.isIntersecting){ const el=e.target; el.style.transitionDelay=(+el.dataset.i*70)+'ms'; el.classList.add('in'); ideaObs.unobserve(el); }
+  }),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.pcol').forEach(c=>c.querySelectorAll('.idea').forEach((el,i)=>{el.dataset.i=i;ideaObs.observe(el)}));
+
+  // chrono dans la barre quand le bulletin sort de l'écran
+  const card = document.getElementById('card');
+  const clock = document.querySelector('#ballot .clock');
+  const checkBar = () => { const r = clock.getBoundingClientRect(), k = r.height*.5;
+    const open = document.body.classList.contains('open');
+    const on = open || r.bottom < 56 + k || r.top > innerHeight - k;
+    card.classList.toggle('on', on); document.getElementById('bar').classList.toggle('off', on && !open); };
+  addEventListener('scroll', checkBar, {passive:true}); addEventListener('resize', checkBar);
+  addEventListener('load', checkBar); checkBar();
+
+  // léger parallaxe des photos
+  if (!reduce) {
+    const phs = cols.querySelectorAll('.ph');
+    let raf = 0;
+    addEventListener('scroll',()=>{ if(raf) return; raf=requestAnimationFrame(()=>{raf=0;const y=Math.min(scrollY,innerHeight)*.18;phs.forEach(p=>p.style.setProperty('--py',y+'px'))}) },{passive:true});
+  }
+
+  // compte à rebours (heure de Paris, CEST en avril-mai)
+  const T1 = new Date('2027-04-18T08:00:00+02:00'), T2 = new Date('2027-05-02T08:00:00+02:00');
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const set = (id,v) => { const el=$(id); if (el.textContent!==v){ el.textContent=v; if(!reduce&&el.closest('.u')){el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')} } };
+  const tick = () => {
+    const now = new Date();
+    let target = T1;
+    if (now >= T1) {
+      target = T2;
+      $('title').textContent = now < T2 ? 'Second tour dans' : 'Le scrutin a eu lieu';
+      $('sub').textContent = 'Dimanche 2 mai 2027, ouverture des bureaux à 8 h';
+      $('mlbl').textContent = $('title').textContent;
+      $('t1').classList.remove('on'); $('t2').classList.add('on');
+    }
+    let ms = Math.max(0, target - now);
+    const d = Math.floor(ms/864e5); ms -= d*864e5;
+    const h = Math.floor(ms/36e5);  ms -= h*36e5;
+    const m = Math.floor(ms/6e4);   ms -= m*6e4;
+    const s = Math.floor(ms/1e3);
+    const v = [String(d),pad(h),pad(m),pad(s)];
+    ['d','h','m','s'].forEach((k,i)=>{ set(k,v[i]); set('m'+k,v[i]); });
+  };
+  tick(); setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>
