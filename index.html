@@ -385,6 +385,7 @@ footer{padding:20px max(4vw,16px) 28px;font-size:13px;color:var(--muted);text-al
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const cols = document.getElementById('cols');
+  cands.sort((a,b) => b.pct - a.pct); // classement par score, du plus haut au plus bas
   cols.innerHTML = cands.map(k=>`<div class="col" style="--c:${k.c}"><img class="ph" src="${k.img}" alt="" referrerpolicy="no-referrer"><div class="fill"></div></div>`).join('');
   document.getElementById('heads').innerHTML = cands.map((k,i)=>`
     <div class="who" style="--c:${k.c}"><span class="rank">${i+1}<sup>${i?'e':'re'}</sup></span><div class="name">${esc(k.name)}</div><div class="party">${esc(k.party)}</div>
@@ -453,6 +454,7 @@ footer{padding:20px max(4vw,16px) 28px;font-size:13px;color:var(--muted);text-al
       ['Impôts','Taxation des grandes fortunes et des entreprises pour financer les services publics.']],'']
   ];
   const rail = document.getElementById('rail');
+  others.sort((a,b) => b[2] - a[2]); // classement par score, du plus haut au plus bas
   rail.innerHTML = others.map(([n,p,v,c,f,site,ideas,warn],i)=>`
     <div class="oc" style="--c:${c}">
       <div class="ohero"><img class="ph" src="${IMG[f]}" alt="" loading="lazy"><div class="fill" data-h="${(v/40*100).toFixed(1)}"></div>
