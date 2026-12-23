@@ -1,6 +1,6 @@
 # Compte à rebours – Présidentielle 2027
 
-Page web d'une seule page : compte à rebours jusqu'au premier tour de l'élection présidentielle française (18 avril 2027), les trois candidats en tête des sondages avec leur programme, et une deuxième vue avec les autres candidats.
+Page web d'une seule page : compte à rebours jusqu'au premier tour de l'élection présidentielle française (11 avril 2027), les trois candidats en tête des sondages avec leur programme, et une deuxième vue avec les autres candidats.
 
 En ligne : **https://j-presidentielle.github.io/**
 
